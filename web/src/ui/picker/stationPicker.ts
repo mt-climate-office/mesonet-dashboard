@@ -130,7 +130,7 @@ export function stationPicker() {
       mapDialog()?.close()
       const st = Alpine.store('station')
       st.select(id)
-      announce(`${st.byId(id)?.name ?? id} selected`)
+      announce(`${(st.byId(id) ?? st.partner(id))?.name ?? id} selected`)
       ctl?.close({ restoreFocus: false })
       document.getElementById('main')?.focus({ preventScroll: true })
     },
@@ -181,7 +181,8 @@ export function stationPicker() {
     },
     visible(): string[] {
       const st = Alpine.store('station')
-      return visibleStationIds(st.list, Alpine.store('url').state.nets, st.id)
+      // The partner stations (NDAWN) count as HydroMet here; the network chips count Mesonet stations only.
+      return visibleStationIds(st.mapList, Alpine.store('url').state.nets, st.id)
     },
 
     /* Recents */

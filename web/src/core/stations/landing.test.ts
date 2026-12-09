@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { landingLine, showsLanding, unknownStationNote } from './landing'
+import { partnerById, partnerStations } from './partners'
 
 describe('showsLanding', () => {
   it.each([
@@ -23,5 +24,9 @@ describe('landing text', () => {
   it('names an unknown station', () => {
     expect(unknownStationNote('nosuch')).toBe('There is no station “nosuch”. Choose another below.')
     expect(unknownStationNote(null)).toBe('')
+  })
+  it('says whose a partner station is', () => {
+    const froid = partnerById('ndawn-froid', partnerStations())
+    expect(unknownStationNote('ndawn-froid', froid)).toBe('Froid (NDAWN) is run by NDAWN (NDSU), not the Mesonet. Its data is on NDAWN’s website.')
   })
 })

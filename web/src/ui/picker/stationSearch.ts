@@ -66,9 +66,10 @@ export function stationSearch() {
         // (0.16.1+) separates name and meta for the accessible name: "Bozeman, HydroMet".
         items: () => {
           const st = Alpine.store('station')
-          return stationItems(st.list, Alpine.store('url').state.nets, st.id).map((s) => ({ ...s, meta: s.group }))
+          return stationItems(st.mapList, Alpine.store('url').state.nets, st.id).map((s) => ({ ...s, meta: s.group }))
         },
-        stations: () => Alpine.store('station').list,
+        // The partner stations (NDAWN) too: picking one shows the landing with its network's links.
+        stations: () => Alpine.store('station').mapList,
         value: () => Alpine.store('station').id,
         onSelect: (id) => {
           sync()
@@ -105,7 +106,7 @@ export function stationSearch() {
       const observer = new MutationObserver(() => this.searchList(isOpen()))
       observer.observe(field, { attributes: true, attributeFilter: ['aria-expanded'] })
       // The catalog changed while the list is open (it loaded): re-filter.
-      this.$watch('$store.station.list', () => ps?.refresh())
+      this.$watch('$store.station.mapList', () => ps?.refresh())
       cleanups = [
         () => field.removeEventListener('click', onClick),
         () => field.removeEventListener('input', sync),
@@ -145,7 +146,7 @@ export function stationSearch() {
       this.query = ''
       const mine = ++gen
       this.near = { status: 'locating', title: 'Near me', rows: [] }
-      MCO.places.nearMe(Alpine.store('station').list).then(
+      MCO.places.nearMe(Alpine.store('station').mapList).then(
         (r) => {
           if (mine !== gen) return
           this.near = { status: 'ready', title: 'Near me', rows: nearRows(r.rows) }

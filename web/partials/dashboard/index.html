@@ -100,7 +100,7 @@
     <!-- @include partials/about/details.html -->
     <section class="dash-card about-map dash-map" aria-label="Location">
       <div class="about-map-frame" data-testid="dashboard-map"
-           x-data="locatorMap({ stations: () => $store.station.list, selected: () => $store.station.id,
+           x-data="locatorMap({ stations: () => $store.station.mapList, selected: () => $store.station.id,
                     onSelect: (id) => $store.station.select(id) })"></div>
     </section>
     <section class="dash-card dash-readings" aria-labelledby="dash-readings-title">

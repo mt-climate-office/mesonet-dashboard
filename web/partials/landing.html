@@ -9,13 +9,16 @@
     <h2 class="landing-title" id="landing-title">Choose a station</h2>
     <p class="landing-line" x-text="line()"></p>
     <p class="landing-note" role="status" x-text="note()"></p>
+    <ul class="landing-links" x-show="partnerLinks().length">
+      <template x-for="l in partnerLinks()" :key="l.href"><li><a class="dash-link" :href="l.href" target="_blank" rel="noopener noreferrer"><span x-text="l.label"></span><span class="sr-only"> (opens in a new tab)</span></a></li></template>
+    </ul>
   </div>
   <div class="landing-search">
     <!-- @include partials/picker/search.html -->
     <!-- @include partials/picker/near.html -->
   </div>
   <div class="landing-map" data-testid="landing-map"
-       x-data="landingMap({ stations: () => $store.station.list, selected: () => $store.station.id,
+       x-data="landingMap({ stations: () => $store.station.mapList, selected: () => $store.station.id,
                 onSelect: (id) => choose(id), label: 'Map of Montana Mesonet stations: pick one' })"></div>
 </section>
 </template>
