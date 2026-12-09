@@ -65,7 +65,7 @@
       </div>
       <template x-if="mapMounted">
         <div class="picker-map" data-testid="picker-map"
-             x-data="pickerMap({ stations: () => $store.station.list, selected: () => $store.station.id,
+             x-data="pickerMap({ stations: () => $store.station.mapList, selected: () => $store.station.id,
                       onSelect: (id) => choose(id), visible: () => visible(), label: 'Map of Montana Mesonet stations: pick one' })"></div>
       </template>
     </div>

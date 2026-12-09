@@ -165,6 +165,32 @@ interface McoColocation {
   spiderLinePaint(): MapLibre.LineLayerSpecification['paint']
 }
 
+/** A partner station's network and links (kit 1.5.0 `MCO.partnerStations`). */
+interface McoPartner {
+  network: string
+  operator: string
+  id: number
+  homeUrl: string
+  stationUrl: string
+  currentUrl: string
+}
+
+/** A `MCO.partnerStations()` row: the /stations/ fields the kit fills, plus `partner`. */
+interface McoPartnerRow {
+  station: string
+  name: string
+  sub_network: string
+  status: string
+  ace_grid: string
+  county: string
+  latitude: number
+  longitude: number
+  /** Meters. */
+  elevation: number
+  date_installed: string
+  partner: McoPartner
+}
+
 interface Mco {
   versions: Record<string, string>
   /** 'America/Denver'. */
@@ -241,6 +267,13 @@ interface Mco {
   searchModel: SearchModel
   /** The APG combobox with list autocomplete over `.mco-search` markup (0.8.0). */
   initSearchBox(opts: SearchBoxOptions): SearchBox
+  /** Stations another network runs that fill HydroMet cells (the four NDAWN ones), as /stations/ rows plus `partner`; new rows on each call (kit 1.5.0). */
+  partnerStations(): McoPartnerRow[]
+  isPartnerStation(s: unknown): boolean
+  /** "Froid (NDAWN)" for a partner row, else its name (or id). */
+  stationName(s: { name?: string; station?: string; partner?: McoPartner } | null | undefined): string
+  /** A partner's links ([Current conditions, NDAWN station page]); null for a Mesonet station. */
+  partnerLinks(s: unknown): { label: string; href: string }[] | null
   map: McoMap
   photos: McoPhotos
   places: McoPlaces
@@ -256,4 +289,4 @@ declare global {
   const maplibregl: typeof MapLibre
 }
 
-export type { ColocationController, ColocationProps, Mco, McoMap, PointCollection, Theme }
+export type { ColocationController, ColocationProps, Mco, McoMap, McoPartner, McoPartnerRow, PointCollection, Theme }

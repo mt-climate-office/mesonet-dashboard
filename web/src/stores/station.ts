@@ -4,7 +4,8 @@
  * (core/stations `withSwpFlags`; false until they load or if they fail).
  * Rewrites an NWSLI or mis-cased `?s=` to the catalog id once the
  * catalog loads (legacy `/dash/<NWSLI>` links), and remembers every confirmed
- * station as the last/recent one (core/stations/recent.ts).
+ * station as the last/recent one (core/stations/recent.ts). The partner stations (core/stations/partners)
+ * are kept apart from `list`: the maps and the search read `mapList`.
  */
 import Alpine from 'alpinejs'
 import { loadSoilParams, type SoilParamsBundle } from '../core/ag/data'
@@ -13,6 +14,7 @@ import { getStations, type Station } from '../core/api'
 import type { Resource } from '../core/cache'
 import { confirmedStation, resolveStationId, swpStationIds, withSwpFlags } from '../core/stations'
 import { showsLanding } from '../core/stations/landing'
+import { partnerById, partnerStations, withPartners, type PartnerStation } from '../core/stations/partners'
 import { readRecent, rememberStation, type StorageLike } from '../core/stations/recent'
 import { selectStationPatch } from '../core/url-schema'
 
@@ -35,6 +37,12 @@ export interface StationStore {
   readonly swpReady: boolean
   /** Catalog rows with `has_swp` set ([] until loaded). */
   readonly list: Station[]
+  /** The partner stations (NDAWN): drawn and searchable, never selected for data. */
+  readonly partners: readonly PartnerStation[]
+  /** `list` then `partners`, for the maps and the search ([] until the catalog loads). */
+  readonly mapList: readonly Station[]
+  /** The partner row with id `id`, or undefined. */
+  partner(id: string | null | undefined): PartnerStation | undefined
   /** Confirmed station id for requests, or null (see core/stations `confirmedStation`). */
   readonly id: string | null
   /** Catalog row of `id`, or undefined. */
@@ -52,6 +60,8 @@ export interface StationStore {
 export function createStationStore(): StationStore {
   // `list` is read constantly; rebuild the flagged rows only when an input changes.
   let memo: { rows: Station[]; soil: SoilParamsBundle | undefined; out: Station[] } | null = null
+  let mapMemo: { list: Station[]; out: readonly Station[] } | null = null
+  const partners = partnerStations()
   return {
     catalog: null,
     soil: null,
@@ -92,6 +102,20 @@ export function createStationStore(): StationStore {
         memo = { rows, soil, out: withSwpFlags(rows, swpStationIds(soil?.rows ?? [])) }
       }
       return memo.out
+    },
+
+    get partners() {
+      return partners
+    },
+
+    get mapList() {
+      const list = this.list
+      if (mapMemo?.list !== list) mapMemo = { list, out: withPartners(list, partners) }
+      return mapMemo.out
+    },
+
+    partner(id) {
+      return partnerById(id, partners)
     },
 
     get id() {

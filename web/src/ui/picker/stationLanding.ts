@@ -20,7 +20,7 @@ export function stationLanding() {
     choose(id: string): void {
       const st = Alpine.store('station')
       st.select(id)
-      announce(`${st.byId(id)?.name ?? id} selected`)
+      announce(`${(st.byId(id) ?? st.partner(id))?.name ?? id} selected`)
       document.getElementById('main')?.focus({ preventScroll: true })
     },
     /** The long hint, except beside the map on a short, wide screen (landing.css), where the field is narrower than the drawer's. */
@@ -36,9 +36,14 @@ export function stationLanding() {
     line(): string {
       return landingLine(Alpine.store('station').list.length)
     },
-    /** A `?s=` link the station list does not know. */
+    /** A `?s=` link the station list does not know (a partner station's names its network). */
     note(): string {
-      return unknownStationNote(Alpine.store('url').state.s)
+      const s = Alpine.store('url').state.s
+      return unknownStationNote(s, Alpine.store('station').partner(s))
+    },
+    /** A partner station's links to its own network's pages; [] otherwise. */
+    partnerLinks(): { label: string; href: string }[] {
+      return MCO.partnerLinks(Alpine.store('station').partner(Alpine.store('url').state.s)) ?? []
     },
   })
 }

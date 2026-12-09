@@ -1,7 +1,7 @@
 # Mesonet dashboard architecture
 
 The Montana Mesonet Dashboard, rebuilt on the MCO house style
-([mco-web-style](https://github.com/mt-climate-office/mco-web-style) @1.2.0)
+([mco-web-style](https://github.com/mt-climate-office/mco-web-style) @1.5.0)
 with Alpine.js, Apache ECharts and TypeScript. Served at
 `/mesonet-dashboard/` on GitHub Pages, and by the Mesonet host at `/dash/`, the
 install address (`DASHBOARD_URL` in `src/core/config.ts`).
@@ -132,6 +132,8 @@ URL ──► $store.url.state ──► component getters ──► core fetche
   stores start; with none (or a `?s=` the catalog does not know), the no-station landing
   (`partials/landing.html`, `ui/picker/stationLanding.ts`) stands in for the sections: the picker's search
   (`partials/picker/search.html` + `ui/picker/stationSearch.ts`, shared) over the `landingMap`.
+  The four NDAWN stations (kit `MCO.partnerStations`, core/stations/partners.ts) are in `mapList`, which
+  the maps and the search read, never in `list`: picking one shows the landing with NDAWN's links.
 - **`$store.view`** (`stores/view.ts`): `wide` (the content column beside the station drawer and the
   window have room for the big-screen dashboard: core/dashboard `showsDashboard`, re-measured on every
   resize and drawer change) and `page`, what the section host renders (core/dashboard `pageFor`). The

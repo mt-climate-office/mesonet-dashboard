@@ -13,6 +13,8 @@
 .landing-line { font-size: var(--dash-fs-md); color: var(--text-secondary); }
 .landing-note { font-size: var(--dash-fs-sm); color: var(--text-primary); }
 .landing-note:empty { display: none; }
+/* A partner station's links (NDAWN), under its note. */
+.landing-links { display: flex; flex-wrap: wrap; gap: var(--gap-tight) var(--gap); margin: 0; padding: 0; list-style: none; font-size: var(--dash-fs-sm); }
 
 /* The search: wider and a step taller than in the picker, and the results list sits over the map. */
 .landing-search { display: flex; flex-direction: column; gap: var(--gap); width: 100%; max-width: 40rem; }
