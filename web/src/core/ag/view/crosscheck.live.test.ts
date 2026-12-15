@@ -2,7 +2,7 @@
  * Live cross-check: the client-side Ag Tools pipeline (data hooks' fetchers
  * → compute) against the API's `/derived/daily` (level 2, no `premade`) for
  * the last 30 days. Skipped unless AG_LIVE=1:
- *   AG_LIVE=1 VITE_API_URL=https://mesonet2.climate.umt.edu/api/v2/ \
+ *   AG_LIVE=1 VITE_API_URL=https://mesonet.climate.umt.edu/api/v2/ \
  *     npx vitest run src/core/ag/view/crosscheck.live.test.ts --silent=false
  */
 import { readFileSync } from 'node:fs'

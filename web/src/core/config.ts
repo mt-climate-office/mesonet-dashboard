@@ -1,6 +1,5 @@
-// The Mesonet host for the dashboard and the API. At the cutover this becomes
-// 'https://mesonet.climate.umt.edu'. Change it here, and in the CSP and README.
-export const MESONET_ORIGIN = 'https://mesonet2.climate.umt.edu'
+// The Mesonet host for the dashboard and the API. Change it here, and in the CSP and README.
+export const MESONET_ORIGIN = 'https://mesonet.climate.umt.edu'
 
 /** The dashboard's public address: canonical and og: tags (vite.config.ts fills index.html), installs (core/install). */
 export const DASHBOARD_URL = `${MESONET_ORIGIN}/dash/`
@@ -26,8 +25,8 @@ export const API_PUBLIC_URL = PROD_API
  * The retired Dash app, on the on-prem host. Two notice links use it (core/notices): an old `?state=<hash>`
  * share link shows "Open the saved layout in the previous dashboard" (LEGACY_DASHBOARD_URL/?state=<hash>), and
  * `#satellite` shows "Open satellite indicators in the previous dashboard" (LEGACY_SATELLITE_URL). Deliberately
- * NOT derived from MESONET_ORIGIN: /dash on mesonet2 is this dashboard, and after the cutover this address is
- * too, so both links then reach this app. Whether they stay is Kyle's call.
+ * NOT derived from MESONET_ORIGIN. Since the cutover (2026-12-15) this address is this dashboard too, so both
+ * links reach this app. Whether they stay is Kyle's call.
  */
 export const LEGACY_DASHBOARD_URL = 'https://mesonet.climate.umt.edu/dash'
 
