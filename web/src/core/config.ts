@@ -21,15 +21,6 @@ export const OPENAPI_URL = `${MESONET_ORIGIN}/api/openapi.json`
 /** The public API base for links shown to users (API_URL is the dev proxy in dev). */
 export const API_PUBLIC_URL = PROD_API
 
-/**
- * The retired Dash app, on the on-prem host. Two notice links use it (core/notices): an old `?state=<hash>`
- * share link shows "Open the saved layout in the previous dashboard" (LEGACY_DASHBOARD_URL/?state=<hash>), and
- * `#satellite` shows "Open satellite indicators in the previous dashboard" (LEGACY_SATELLITE_URL). Deliberately
- * NOT derived from MESONET_ORIGIN. Since the cutover (2026-12-15) this address is this dashboard too, so both
- * links reach this app. Whether they stay is Kyle's call.
- */
-export const LEGACY_DASHBOARD_URL = 'https://mesonet.climate.umt.edu/dash'
-
 export const FEEDBACK_URL =
   'https://airtable.com/appUacO5Pq7wZYoJ3/pagqtNp2dSSjhkUkN'
 

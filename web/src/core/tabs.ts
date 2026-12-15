@@ -9,7 +9,7 @@ export const TABS = [
   { hash: 'latest', label: 'Latest Data' },
   { hash: 'ag', label: 'Ag Tools' },
   { hash: 'downloader', label: 'Data Downloader' },
-  // Hidden: `#satellite` falls back to Latest (the legacy dashboard keeps it).
+  // Hidden: `#satellite` falls back to Latest (no satellite indicators yet).
   { hash: 'satellite', label: 'Satellite Indicators', hidden: true },
 ] as const
 

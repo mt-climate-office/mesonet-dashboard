@@ -1051,14 +1051,14 @@ Every legacy data color is replaced by a role in `core/palette/roles.ts` (house 
 
 #### `?state=` legacy share links (URL-006 to URL-010)
 - **Legacy:** share links pointed at layouts saved on the old server (`./share/{hash}.json`).
-- **New:** this client can't read those files. The `?state=` param is dropped (other params are kept), and a notice links to the same layout on the legacy dashboard. "Share" copies the live URL, which holds the full state in query params, instead of creating a server-side hash.
+- **New:** this client can't read those files. The `?state=` param is dropped (other params are kept). The legacy dashboard is retired, so there is no notice or link (2026-12-15). "Share" copies the live URL, which holds the full state in query params, instead of creating a server-side hash.
 
 #### Outage notice freshness (OUT-001, OUT-006)
 - **Legacy:** fetched `outage.json` server-side, cached for 60 s, and rendered the modal open on first paint.
 - **New:** fetches the same file client-side on page load (5 s timeout, 60 s staleTime, failure means inactive), so the modal opens when the fetch resolves. raw.githubusercontent.com's own CDN cache (about 5 min) still applies to both.
 
 #### Satellite Indicators hidden (GS-008, HELP-003)
-- **New:** the tab is not routed. `#satellite` falls back to Latest Data with a link to the legacy dashboard's satellite view. The help modal says satellite indicators are available on the legacy dashboard.
+- **New:** the tab is not routed. `#satellite` falls back to Latest Data, with no notice: the legacy dashboard it linked to is retired (2026-12-15).
 
 #### Help modal (HELP-001 to HELP-006)
 - **Same as legacy:** the content (welcome text with the crowagen example link, contacts, feedback form, GitHub issues, Background, Source Code).
