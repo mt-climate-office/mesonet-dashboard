@@ -2,7 +2,7 @@
 
 Weather and soil data from one Montana Mesonet station.
 
-https://mesonet2.climate.umt.edu/dash/
+https://mesonet.climate.umt.edu/dash/
 
 ## Run it
 
@@ -39,7 +39,7 @@ Every key is in `web/src/core/url-schema.ts`.
 
 ## Data
 
-- Mesonet API: https://mesonet2.climate.umt.edu/api/v2/docs
+- Mesonet API: https://mesonet.climate.umt.edu/api/v2/docs
 - Forecasts and alerts: https://api.weather.gov
 - Station photos: https://data2.climate.umt.edu/mesonet/photos/schedule/schedule.json
 - Soil parameters: https://data2.climate.umt.edu/mesonet/soils/soil_params.json

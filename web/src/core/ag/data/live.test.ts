@@ -1,6 +1,6 @@
 /**
  * Live smoke for the Ag data layer. Skipped unless AG_LIVE=1:
- *   AG_LIVE=1 VITE_API_URL=https://mesonet2.climate.umt.edu/api/v2/ npx vitest run src/core/ag/data/live.test.ts
+ *   AG_LIVE=1 VITE_API_URL=https://mesonet.climate.umt.edu/api/v2/ npx vitest run src/core/ag/data/live.test.ts
  * Vendored files are served from public/data via a file:// shim.
  */
 import { describe, expect, it } from 'vitest'

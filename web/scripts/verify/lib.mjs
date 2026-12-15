@@ -231,7 +231,7 @@ export async function open(env, query, { viewport = VIEWPORTS[0], reducedMotion 
     // The API answers 404 for "no data" (e.g. an annual-comparison year before the sensor existed),
     // which the app treats as empty; Chrome still logs the 404. Only those recorded 404s are excused.
     const hit = index.entries[m.location().url]
-    if (m.text().startsWith('Failed to load resource') && hit?.status === 404 && m.location().url.startsWith('https://mesonet2.')) return
+    if (m.text().startsWith('Failed to load resource') && hit?.status === 404 && m.location().url.startsWith('https://mesonet.climate.umt.edu/')) return
     errors.push(`console: ${m.text()}${m.location().url ? ` (${m.location().url})` : ''}`)
   })
   page.on('pageerror', (e) => errors.push(`pageerror: ${e.message}`))
