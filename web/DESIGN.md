@@ -28,7 +28,7 @@ The decisions:
    5-min (15-min at AgriMet, named per network) only up to 7 d; Daily draws the mean inside a low–high band, and the stats' Low/High are the true
    extremes).
 
-Unchanged rules: logic in pure, tested `core/`; mesonet2 v2 at QC level 2, no `premade`, `end_time`
+Unchanged rules: logic in pure, tested `core/`; the Mesonet v2 API at QC level 2, no `premade`, `end_time`
 exclusive, Ag computed client-side (SWP and porosity from the API), photos from data2 `webp_large`; axe-clean
 in three themes at 1440 and 390; every canvas has an sr-only table and a live region; toggles styled by
 `aria-pressed`; focus managed on every drill-down, sheet and menu. `web/` and `mesonet.climate.umt.edu/dash`
