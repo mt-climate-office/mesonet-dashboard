@@ -71,7 +71,11 @@ describe('index.html', () => {
     expect(out).toContain(`<meta name="twitter:image" content="${DASHBOARD_URL}og-card.png">`)
     expect(out).toContain(`href="${MESONET_ORIGIN}/api/v2/docs"`)
     expect(out).not.toMatch(/__[A-Z][A-Z0-9_]*__/)
-    expect(out).not.toMatch(/mesonet\.climate\.umt\.edu\/(dash\/next|api)/)
+    // Every Mesonet /dash or /api link is on MESONET_ORIGIN, and no /dash/next on either host.
+    const hosts = [...out.matchAll(/https:\/\/mesonet2?\.climate\.umt\.edu(?=\/(?:dash|api))/g)].map((m) => m[0])
+    expect(hosts.length).toBeGreaterThan(0)
+    expect(hosts.filter((h) => h !== MESONET_ORIGIN)).toEqual([])
+    expect(out).not.toMatch(/mesonet2?\.climate\.umt\.edu\/dash\/next/)
     expect(csp).toMatch(new RegExp(`connect-src[^;]*${MESONET_ORIGIN.replace(/[.]/g, '\\.')}`))
     expect(() => applyConstants('__NOPE__', {})).toThrow()
   })
