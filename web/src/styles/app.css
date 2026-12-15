@@ -47,8 +47,8 @@ main:focus { outline: none; } /* focus target for the skip link only */
 /* Underlined, not color-only (WCAG 1.4.1), as the kit does for .info-section links. */
 .app-footer a { color: var(--accent-line); text-decoration: underline; text-underline-offset: 2px; }
 
-/* Notice banners (ui/shell/globalNotices.ts): the persistent, linkable twin
-   of a transient kit toast. Kit tokens; the icon + text carry the meaning. */
+/* Notice banners (the install tip, partials/shell.html). Kit tokens; the
+   icon + text carry the meaning. */
 .notice-stack {
   display: grid;
   gap: 0.5rem;

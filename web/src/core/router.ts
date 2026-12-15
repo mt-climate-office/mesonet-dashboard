@@ -10,7 +10,7 @@
  *   #ag&var=<tool>        → #charts&v=<tool>, every Ag key kept
  *   #ag&var=annual        → #charts&v=<annv's family>&view=history (All years)
  *   #download, #downloader → #charts&dl=1 (the Download sheet; dl_* keys kept)
- *   #satellite            → #now (globalNotices explains)
+ *   #satellite            → #now
  */
 import { AG_KEYS } from './ag/view/tab'
 import { isAgTool } from './params/ag'
