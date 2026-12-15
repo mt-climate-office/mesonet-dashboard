@@ -447,7 +447,7 @@ leaving ~180 KB for the sections; at the UX P0 prototype the entry is 107 KB and
 
 ## Rules carried from web/
 
-Data from mesonet2 v2 at QC level 2; pressure shown as the API's derived sea-level pressure (`mslp`,
+Data from the Mesonet v2 API at QC level 2; pressure shown as the API's derived sea-level pressure (`mslp`,
 `core/api/pressure`; the Downloader keeps the measured `bp`) and VPD as the API's derived `vpd` at every
 station with air temperature and humidity (`core/api/vpd`; the Downloader keeps the sensor's `vpd_atmo`); Ag computed client-side, SWP and percent
 saturation included (mesonet-soils `soil_params.json`, data2 first, which

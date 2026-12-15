@@ -1063,7 +1063,7 @@ Every legacy data color is replaced by a role in `core/palette/roles.ts` (house 
 #### Help modal (HELP-001 to HELP-006)
 - **Same as legacy:** the content (welcome text with the crowagen example link, contacts, feedback form, GitHub issues, Background, Source Code).
 - **New:**
-  - The API docs link points to `mesonet2.climate.umt.edu/api/v2/docs` (the legacy AWS execute-api URL is gone).
+  - The API docs link is `${MESONET_ORIGIN}/api/v2/docs`, on `mesonet.climate.umt.edu` (the legacy AWS execute-api URL is gone).
   - The satellite paragraph is replaced by a short note on the Ag Tools and Downloader tabs.
   - The feedback form is the current Airtable form (GS-006, user-confirmed).
 
@@ -1564,7 +1564,7 @@ funding bar has no counterpart in the new dashboard.
 - **Why:** HOUSE-STYLE §5.1. Otherwise the URL change is silent.
 
 ### Help dialog content
-- **Same as web/:** the content (welcome with the crowagen example, the tabs, API docs on mesonet2, contacts, Background, Source Code, satellite on the previous dashboard). It opens only from the "?" button.
+- **Same as web/:** the content (welcome with the crowagen example, the tabs, API docs, contacts, Background, Source Code), except the satellite paragraph, dropped with the legacy dashboard (2026-12-15). It opens only from the "?" button.
 - **New:** kit `.info-section` blocks with headings (Welcome, Using the tabs, Data source, Contact, Montana Mesonet background, Source code). Data source adds "Times are Mountain Time." There is no first-visit auto-open: HOUSE-STYLE §4 suggests one, gated by `mco-dashboard-help-seen`, but neither web/ nor the legacy app opened Help on load.
 
 ### Share
