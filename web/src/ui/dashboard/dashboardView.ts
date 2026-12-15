@@ -56,7 +56,7 @@ export function dashboardView() {
   const observers: ResizeObserver[] = []
   // Each stack's model, kept while the shared model is the same object (a new one would redraw the chart).
   const stackModels: ({ base: LatestTimeseriesModel; model: LatestTimeseriesModel | null } | null)[] = [null, null]
-  let rose: { rows: unknown; range: string; units: Units; model: WindRoseModel | null } | null = null
+  let rose: { id: string; rows: unknown; range: string; units: Units; model: WindRoseModel | null } | null = null
   return component({
     ranges: DASHBOARD_RANGES,
     agTools: LIST_AG_TOOLS.map((id) => ({ id, name: LABELS[id]?.name ?? id, sub: LABELS[id]?.sub ?? '' })),
@@ -189,10 +189,11 @@ export function dashboardView() {
       const w = this.window()
       if (!id || !w.valid || !this.roseVar()) return null
       const res = recordResource(roseRequest(id, w.start, w.end, roseAgg(url().state.agg, spanDays(w.start, w.end))))
-      if (!res?.data) return rose?.model ?? null
+      // While a new window loads, keep this station's rose; never another station's.
+      if (!res?.data) return rose?.id === id ? rose.model : null
       const range = activePreset(url().state)
       const u = units()
-      if (rose?.rows !== res.data || rose.range !== range || rose.units !== u) rose = { rows: res.data, range, units: u, model: buildWindRoseModel(roseRows(Alpine.raw(res.data), range), u) }
+      if (rose?.rows !== res.data || rose.range !== range || rose.units !== u) rose = { id, rows: res.data, range, units: u, model: buildWindRoseModel(roseRows(Alpine.raw(res.data), range), u) }
       return rose.model
     },
     roseTitle(): string {

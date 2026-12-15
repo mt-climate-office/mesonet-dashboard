@@ -293,7 +293,12 @@ export class ChartHost<M> {
   }
 
   private onResize(): void {
-    if (this.pending && this.hasSize()) {
+    // Hidden (display: none, e.g. a dashboard stack while a new station's variables load): keep the
+    // instance at its last size. ECharts resized at 0×0 falls back to 100×100 and stays there.
+    if (!this.hasSize()) return
+    if (this.pending) {
+      // The box may have changed while hidden; render() only sizes a new instance.
+      this.chart?.resize()
       void this.render(this.model)
       return
     }
