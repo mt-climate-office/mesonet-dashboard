@@ -239,7 +239,7 @@ interface Mco {
   /** Singleton toast, 2800 ms default. */
   showToast(msg: string, ms?: number): void
   getTheme(): Theme
-  /** The family credit line: "<source> · Montana Climate Office · climate.umt.edu" (kit 0.9.0). */
+  /** The family credit line: "<source> · Montana Climate Office · University of Montana · climate.umt.edu" (kit 3.0.0). */
   credit(opts?: { source?: string }): string
   /** Release the anti-flash snippet's first-paint hold (`mco-booting`, `[data-hold]`) and start `keyboard` (kit 1.0.0). */
   ready(): void
@@ -251,7 +251,18 @@ interface Mco {
   /** The page's one announcer (0.8.0): clears, then sets the text; the same text within 500 ms is dropped. */
   announce(text: string, opts?: { politeness?: 'polite' | 'assertive' }): void
   createLiveRegion(): { element: HTMLElement; announce(text: string): void }
-  initInfoModal(opts: { dialog: HTMLDialogElement; trigger?: HTMLElement | null }): { open(): void; close(): void }
+  /** affiliation (kit 3.0.0): end the box with the UM mark and AFFILIATION; {base} when KIT_BASE is null. */
+  initInfoModal(opts: {
+    dialog: HTMLDialogElement
+    trigger?: HTMLElement | null
+    affiliation?: boolean | { base?: string }
+  }): { open(): void; close(): void }
+  /** The one statement of the office's place at the University of Montana (kit 3.0.0). */
+  readonly AFFILIATION: string
+  /** The UM mark pair and AFFILIATION, as a .mco-affiliation block (kit 3.0.0). */
+  affiliation(opts?: { base?: string }): HTMLDivElement
+  /** The kit root mco-core.js loaded from, or null (kit 3.0.0). */
+  readonly KIT_BASE: string | null
   initCollapsible(opts: {
     toggle: HTMLElement
     body: HTMLElement
