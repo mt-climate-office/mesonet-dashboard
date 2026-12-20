@@ -27,7 +27,8 @@ export function helpDialog() {
     init() {
       // No first-visit auto-open: web/ never auto-opened Help (DIVERGENCES "Global UI").
       const dialog = this.$el as HTMLDialogElement
-      const modal = MCO.initInfoModal({ dialog, trigger: null })
+      // The kit closes the box with the UM mark and statement (HOUSE-STYLE §1).
+      const modal = MCO.initInfoModal({ dialog, trigger: null, affiliation: true })
       const onOpen = () => modal.open()
       window.addEventListener(EVENT, onOpen)
       const unfade = initScrollFade(dialog.querySelector<HTMLElement>('.info-modal-box')!)
